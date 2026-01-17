@@ -1,0 +1,136 @@
+{
+  "logger": {
+    "level": "info",
+    "timestamp": false
+  },
+  "esclient": {
+    "apiVersion": "7.5",
+    "hosts": [
+      { "host": "elasticsearch" }
+    ]
+  },
+  "elasticsearch": {
+    "settings": {
+      "index": {
+        "refresh_interval": "10s",
+        "number_of_replicas": "0",
+        "number_of_shards": "1"
+      }
+    }
+  },
+  "acceptance-tests": {
+    "endpoints": {
+      "docker": "http://api:4000/v1/"
+    }
+  },
+  "api": {
+    "services": {
+      "placeholder": { "url": "http://placeholder:4100" },
+      "pip": { "url": "http://pip:4200" },
+      "interpolation": { "url": "http://interpolation:4300" },
+      "libpostal": { "url": "http://libpostal:4400" }
+    },
+    "defaultParameters": {
+      "focus.point.lat": 45.52,
+      "focus.point.lon": -122.67
+    }
+  },
+  "imports": {
+    "adminLookup": {
+      "enabled": true
+    },
+    "blacklist": {
+      "files": [
+        "/data/blacklist/osm.txt"
+      ]
+    },
+    "csv": {
+      "datapath": "/data/csv",
+      "files": [],
+      "download": [
+        "https://raw.githubusercontent.com/pelias/csv-importer/master/data/example.csv"
+      ]
+    },
+    "geonames": {
+      "datapath": "/data/geonames",
+      "countryCode": "ALL"
+    },
+    "openstreetmap": {
+      "download": [
+        { "sourceURL": "https://download.geofabrik.de/north-america/us/minnesota-latest.osm.pbf" },
+        { "sourceURL": "https://download.geofabrik.de/north-america/us/wisconsin-latest.osm.pbf" }
+      ],
+      "leveldbpath": "/tmp",
+      "datapath": "/data/openstreetmap",
+      "import": [{
+        "filename": "minnesota-latest.osm.pbf"
+      }, {
+        "filename": "wisconsin-latest.osm.pbf"
+      }]
+    },
+    "openaddresses": {
+      "datapath": "/data/openaddresses",
+      "files": [
+        "us/mn/anoka",
+        "us/mn/benton",
+        "us/mn/blue_earth",
+        "us/mn/carver",
+        "us/mn/chisago",
+        "us/mn/dakota",
+        "us/mn/dodge",
+        "us/mn/goodhue",
+        "us/mn/hennepin",
+        "us/mn/isanti",
+        "us/mn/kanabec",
+        "us/mn/le_sueur",
+        "us/mn/mcleod",
+        "us/mn/mille_lacs",
+        "us/mn/olmsted",
+        "us/mn/ramsey",
+        "us/mn/rice",
+        "us/mn/scott",
+        "us/mn/sherburne",
+        "us/mn/sibley",
+        "us/mn/statewide",
+        "us/mn/stearns",
+        "us/mn/steele_rural",
+        "us/mn/steele_urban",
+        "us/mn/waseca",
+        "us/mn/washington",
+        "us/wi/burnett",
+        "us/wi/pierce",
+        "us/wi/polk",
+        "us/wi/statewide"
+      ]
+    },
+    "polyline": {
+      "datapath": "/data/polylines",
+      "files": [ "extract.0sv" ]
+    },
+    "whosonfirst": {
+      "datapath": "/data/whosonfirst",
+      "importPostalcodes": true,
+      "countryCode": "US",
+      "importPlace": [
+        "85688727",
+        "85688517"
+      ]
+    },
+    "transit": {
+      "datapath": "/data/transit",
+      "feeds": [
+      ]
+    },
+    "interpolation": {
+      "download": {
+        "tiger": {
+          "datapath": "/data/tiger",
+          "states": [
+            { "state_code": 27 },
+            { "state_code": 55 }
+          ]
+        }
+      }
+    }
+  }
+}
